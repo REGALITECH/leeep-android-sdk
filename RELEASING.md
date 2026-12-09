@@ -2,6 +2,14 @@
 
 SDK 利用者向けの導入・更新方法は [README](README.md) を参照してください。
 
+## コミット時のメールアドレス設定（公開リポジトリの保護）
+
+このリポジトリは公開リポジトリのため、個人メールアドレスや開発端末のホスト名がコミット履歴へ含まれないよう、すべてのコミットの author / committer に GitHub の noreply メールアドレス（`<id>+<username>@users.noreply.github.com`）を使用します。
+
+1. GitHub の **Settings → Emails** で「Keep my email addresses private」および「Block command line pushes that expose my email」を有効にします。
+2. このリポジトリで `git config user.email "<id>+<username>@users.noreply.github.com"` を設定してからコミットします。
+3. push 前に手元で検証する場合は `python3 scripts/check_commit_identity.py --base origin/main --head HEAD` を実行します（PR と `main` の `Release checks` でも自動検証されます）。
+
 ## 手順
 
 1. 内部リポジトリで SDK を検証・ビルドし、既存の `make all` で AAR・依存 POM・ライセンス文書を公開リポジトリへ反映します。

@@ -19,6 +19,28 @@ jobs:
       - name: Test release gates without network access or publication
         run: python3 -m unittest discover -s tests -v
 
+  commit-identity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify commit author and committer emails use GitHub noreply
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+          PUSH_AFTER_SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            python3 scripts/check_commit_identity.py --base "$PR_BASE_SHA" --head "$PR_HEAD_SHA"
+          else
+            python3 scripts/check_commit_identity.py --base "$PUSH_BEFORE_SHA" --head "$PUSH_AFTER_SHA"
+          fi
+
   consumer:
     runs-on: ubuntu-latest
     timeout-minutes: 20
