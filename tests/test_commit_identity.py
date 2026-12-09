@@ -4,6 +4,7 @@ import io
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -13,6 +14,7 @@ spec = importlib.util.spec_from_file_location(
 )
 check_commit_identity = importlib.util.module_from_spec(spec)
 assert spec.loader is not None
+sys.modules[spec.name] = check_commit_identity
 spec.loader.exec_module(check_commit_identity)
 
 
